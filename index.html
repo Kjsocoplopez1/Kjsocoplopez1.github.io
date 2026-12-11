@@ -1,0 +1,583 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kevin Socop-Lopez | Engineering Portfolio</title>
+
+<style>
+:root {
+    --bg: #080e1a;
+    --card: #111c2e;
+    --accent: #38bdf8;
+    --text: #f1f5f9;
+    --muted: #94a3b8;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: Arial, sans-serif;
+    line-height: 1.7;
+}
+
+nav {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: rgba(8,14,26,0.95);
+    backdrop-filter: blur(15px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 20px 8%;
+    border-bottom: 1px solid #243247;
+}
+
+.logo {
+    color: var(--accent);
+    font-size: 28px;
+    font-weight: bold;
+}
+
+nav ul {
+    display: flex;
+    flex-wrap: wrap;
+    list-style: none;
+    gap: 22px;
+}
+
+nav a {
+    color: var(--text);
+    text-decoration: none;
+    font-size: 14px;
+}
+
+nav a:hover {
+    color: var(--accent);
+}
+
+.hero {
+    min-height: 85vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    padding: 80px 10%;
+    background: radial-gradient(
+        ellipse at top right,
+        #123456,
+        #080e1a 65%
+    );
+}
+
+.eyebrow {
+    color: var(--accent);
+    letter-spacing: 4px;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+.hero h1 {
+    font-size: clamp(40px, 7vw, 85px);
+    line-height: 1.15;
+    margin: 20px 0;
+    animation: appear 0.8s ease;
+}
+
+.hero h2 {
+    color: var(--accent);
+    font-size: clamp(22px, 4vw, 38px);
+}
+
+.hero p {
+    max-width: 700px;
+    color: var(--muted);
+    margin: 25px 0;
+    font-size: 18px;
+}
+
+.btn {
+    display: inline-block;
+    background: var(--accent);
+    color: #080e1a;
+    padding: 13px 25px;
+    border-radius: 8px;
+    text-decoration: none;
+    font-weight: bold;
+    transition: 0.3s;
+    margin: 5px 8px 5px 0;
+}
+
+.btn:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 0 25px #38bdf855;
+}
+
+.btn-outline {
+    background: transparent;
+    border: 1px solid var(--accent);
+    color: var(--accent);
+}
+
+section {
+    padding: 85px 10%;
+    scroll-margin-top: 100px;
+}
+
+.section-title {
+    font-size: 36px;
+    margin-bottom: 30px;
+}
+
+.section-title::after {
+    content: "";
+    display: block;
+    width: 60px;
+    height: 4px;
+    background: var(--accent);
+    margin-top: 10px;
+}
+
+.about-text {
+    max-width: 850px;
+    color: var(--muted);
+    font-size: 18px;
+}
+
+.projects {
+    display: grid;
+    grid-template-columns:
+        repeat(auto-fit, minmax(min(100%, 290px), 1fr));
+    gap: 24px;
+}
+
+.card {
+    background: var(--card);
+    border: 1px solid #243247;
+    border-radius: 15px;
+    padding: 28px;
+    transition: 0.3s;
+}
+
+.card:hover {
+    transform: translateY(-7px);
+    border-color: var(--accent);
+    box-shadow: 0 10px 35px #38bdf815;
+}
+
+.project-number {
+    color: var(--accent);
+    font-size: 13px;
+    letter-spacing: 2px;
+}
+
+.card h3 {
+    font-size: 23px;
+    margin: 12px 0;
+}
+
+.card p {
+    color: var(--muted);
+    margin-bottom: 20px;
+}
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tag {
+    background: #18334a;
+    color: var(--accent);
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 12px;
+}
+
+.skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.skill {
+    padding: 12px 20px;
+    background: var(--card);
+    border: 1px solid #243247;
+    border-radius: 8px;
+    transition: 0.3s;
+}
+
+.skill:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+}
+
+.leadership {
+    border-left: 4px solid var(--accent);
+    padding: 25px;
+    background: var(--card);
+    border-radius: 0 12px 12px 0;
+}
+
+.leadership p {
+    color: var(--muted);
+    margin-top: 12px;
+}
+
+.contact {
+    text-align: center;
+    background: #0c1525;
+}
+
+.contact p {
+    color: var(--muted);
+    margin: 20px 0;
+}
+
+footer {
+    padding: 30px;
+    text-align: center;
+    color: var(--muted);
+    border-top: 1px solid #243247;
+    font-size: 14px;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 600px) {
+    nav {
+        justify-content: center;
+        gap: 10px;
+    }
+
+    nav ul {
+        justify-content: center;
+        gap: 14px;
+    }
+
+    section {
+        padding: 55px 6%;
+    }
+
+    .hero {
+        padding: 60px 6%;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    * {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">KL.</div>
+
+    <ul>
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#skills">Skills</a></li>
+        <li><a href="#leadership">Leadership</a></li>
+        <li><a href="#contact">Contact</a></li>
+    </ul>
+</nav>
+
+<header class="hero" id="home">
+
+    <span class="eyebrow">
+        ENGINEERING PORTFOLIO
+    </span>
+
+    <h1>Kevin Socop-Lopez</h1>
+
+    <h2>Engineering Student & Innovator</h2>
+
+    <p>
+        Turning engineering concepts into real-world
+        solutions through embedded systems, industrial
+        automation, software development, and technology.
+    </p>
+
+    <div>
+        <a class="btn" href="#projects">
+            Explore My Projects
+        </a>
+
+        <a class="btn btn-outline"
+           href="https://github.com/Kjsocoplopez1"
+           target="_blank" rel="noopener">
+            View GitHub
+        </a>
+    </div>
+
+</header>
+
+<section id="about">
+
+    <h2 class="section-title">About Me</h2>
+
+    <p class="about-text">
+        I am an engineering student at Western Carolina
+        University with interests in embedded systems,
+        industrial automation, control systems, and
+        software development.
+        <br><br>
+        I enjoy designing and developing practical
+        solutions that combine hardware and software.
+        My projects allow me to apply engineering
+        principles to real-world challenges while
+        continuously expanding my technical skills.
+    </p>
+
+</section>
+
+<section id="projects">
+
+    <h2 class="section-title">Featured Projects</h2>
+
+    <div class="projects">
+
+        <article class="card">
+            <span class="project-number">
+                01 / SENIOR CAPSTONE
+            </span>
+
+            <h3>Industrial Bearing Monitoring</h3>
+
+            <p>
+                Research and preliminary development
+                of an industrial condition monitoring
+                system focused on early bearing
+                failure detection.
+            </p>
+
+            <div class="tags">
+                <span class="tag">Automation</span>
+                <span class="tag">Signal Processing</span>
+                <span class="tag">Embedded Systems</span>
+            </div>
+        </article>
+
+        <article class="card">
+            <span class="project-number">
+                02 / EMBEDDED SYSTEMS
+            </span>
+
+            <h3>Wearable Motion Tracker</h3>
+
+            <p>
+                A wearable sports analytics prototype
+                designed to monitor arm movement,
+                acceleration, rotation, and impacts
+                through a real-time web dashboard.
+            </p>
+
+            <div class="tags">
+                <span class="tag">ESP32</span>
+                <span class="tag">BNO055</span>
+                <span class="tag">IoT</span>
+                <span class="tag">C++</span>
+            </div>
+        </article>
+
+        <article class="card">
+            <span class="project-number">
+                03 / SCHOOL PROJECT
+            </span>
+
+            <h3>Smart Security System</h3>
+
+            <p>
+                A microcontroller-based security project
+                combining sensor inputs, hardware outputs,
+                and an interactive wireless web interface.
+            </p>
+
+            <div class="tags">
+                <span class="tag">STM32</span>
+                <span class="tag">ESP32</span>
+                <span class="tag">UART</span>
+                <span class="tag">Sensors</span>
+            </div>
+        </article>
+
+        <article class="card">
+            <span class="project-number">
+                04 / HACKATHON
+            </span>
+
+            <h3>SolHacks 2026</h3>
+
+            <p>
+                A multilingual patient intake web
+                application designed to improve
+                accessibility and reduce communication
+                barriers in healthcare.
+            </p>
+
+            <div class="tags">
+                <span class="tag">Python</span>
+                <span class="tag">Flask</span>
+                <span class="tag">HTML</span>
+                <span class="tag">CSS</span>
+            </div>
+        </article>
+
+        <article class="card">
+            <span class="project-number">
+                05 / CONTROL SYSTEMS
+            </span>
+
+            <h3>Control System Modeling</h3>
+
+            <p>
+                Mathematical modeling and simulation
+                of dynamic systems, including
+                mass-spring-damper systems, PID control,
+                stability, and step response analysis.
+            </p>
+
+            <div class="tags">
+                <span class="tag">MATLAB</span>
+                <span class="tag">Simulink</span>
+                <span class="tag">PID</span>
+            </div>
+        </article>
+
+        <article class="card">
+            <span class="project-number">
+                06 / SIGNAL PROCESSING
+            </span>
+
+            <h3>Digital Signal Analysis</h3>
+
+            <p>
+                Frequency-domain analysis of signals
+                using Fourier transforms, filtering,
+                sampling, and digital communication
+                techniques.
+            </p>
+
+            <div class="tags">
+                <span class="tag">FFT</span>
+                <span class="tag">MATLAB</span>
+                <span class="tag">DSP</span>
+            </div>
+        </article>
+
+    </div>
+
+</section>
+
+<section id="skills">
+
+    <h2 class="section-title">Technical Skills</h2>
+
+    <div class="skills">
+
+        <span class="skill">C / C++</span>
+        <span class="skill">Python</span>
+        <span class="skill">MATLAB</span>
+        <span class="skill">Simulink</span>
+        <span class="skill">STM32</span>
+        <span class="skill">ESP32</span>
+        <span class="skill">PLC Programming</span>
+        <span class="skill">Industrial Automation</span>
+        <span class="skill">Control Systems</span>
+        <span class="skill">Signal Processing</span>
+        <span class="skill">HTML / CSS</span>
+        <span class="skill">Git / GitHub</span>
+        <span class="skill">Embedded Systems</span>
+        <span class="skill">IoT</span>
+        <span class="skill">Machine Vision</span>
+        <span class="skill">Electronics</span>
+
+    </div>
+
+</section>
+
+<section id="leadership">
+
+    <h2 class="section-title">Leadership & Experience</h2>
+
+    <div class="leadership">
+
+        <span class="eyebrow">WESTERN CAROLINA UNIVERSITY</span>
+
+        <h3>SHPE — Chapter President</h3>
+
+        <p>
+            Society of Hispanic Professional Engineers
+        </p>
+
+        <p>
+            Leading student engagement, professional
+            development, fundraising, corporate outreach,
+            community involvement, and opportunities
+            for aspiring engineering professionals.
+        </p>
+
+    </div>
+
+</section>
+
+<section id="contact" class="contact">
+
+    <h2>Let's Connect</h2>
+
+    <p>
+        Interested in engineering opportunities,
+        collaboration, or learning more about my projects?
+    </p>
+
+    <a class="btn"
+       href="https://github.com/Kjsocoplopez1"
+       target="_blank" rel="noopener">
+        GitHub Profile
+    </a>
+
+</section>
+
+<footer>
+
+    <p>
+        © 2026 Kevin Socop-Lopez |
+        Personal Engineering Portfolio
+    </p>
+
+    <p>
+        Designed and developed by Kevin Socop-Lopez
+    </p>
+
+</footer>
+
+</body>
+</html>
