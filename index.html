@@ -1,4 +1,3 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -29,41 +28,10 @@ body {
     line-height: 1.7;
 }
 
-nav {
-    position: sticky;
-    top: 0;
-    z-index: 100;
-    background: rgba(8,14,26,0.95);
-    backdrop-filter: blur(15px);
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    padding: 20px 8%;
-    border-bottom: 1px solid #243247;
-}
-
 .logo {
     color: var(--accent);
     font-size: 28px;
     font-weight: bold;
-}
-
-nav ul {
-    display: flex;
-    flex-wrap: wrap;
-    list-style: none;
-    gap: 22px;
-}
-
-nav a {
-    color: var(--text);
-    text-decoration: none;
-    font-size: 14px;
-}
-
-nav a:hover {
-    color: var(--accent);
 }
 
 .hero {
@@ -292,26 +260,40 @@ footer {
         scroll-behavior: auto !important;
     }
 }
+
+:root { --bg:#ffffff; --card:#ffffff; --accent:#592c82; --text:#241b30; --muted:#55515c; --gold:#c1a875; }
+body { background:#fff; }
+.hero { min-height: 70vh; flex-direction:row; align-items:center; justify-content:space-between; gap:48px; background:linear-gradient(120deg,#fff 55%,#f4eff9); border-top:8px solid var(--accent); border-bottom:4px solid var(--gold); }
+.hero-copy { flex:1; min-width:0; }
+.hero h1 { font-size:clamp(36px,5vw,70px); color:var(--accent); }
+.hero h2 { font-size:clamp(20px,3vw,32px); }
+.portrait { position:relative; flex:0 0 auto; width:clamp(180px,25vw,320px); aspect-ratio:1; border:6px solid var(--gold); border-radius:50%; overflow:hidden; background:#eee6f5; display:grid; place-items:center; color:var(--accent); font-size:64px; font-weight:bold; }
+.portrait img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.portrait img[hidden] { display:none; }
+.btn { color:#fff; background:var(--accent); }
+.btn:hover { box-shadow:0 8px 20px #592c8225; }
+.section-title { color:var(--accent); }
+.section-title::after { background:var(--gold); }
+section { padding:65px 10%; }
+#projects, #leadership { background:#f8f6fa; }
+.card,.skill { border-color:#e2dce8; }
+.card:hover { box-shadow:0 10px 30px #592c8215; }
+.tag { background:#f0eaf6; color:var(--accent); }
+.leadership { border-left-color:var(--gold); }
+.years { font-weight:bold; color:var(--accent)!important; }
+footer { background:var(--accent); color:white; border-top:4px solid var(--gold); }
+@media(max-width:760px) { .hero { flex-direction:column-reverse; text-align:center; gap:24px; padding:45px 6%; } section { padding:45px 6%; } .portrait { width:190px; } }
+
 </style>
 </head>
 
 <body>
 
-<nav>
-    <div class="logo">KL.</div>
 
-    <ul>
-        <li><a href="#home">Home</a></li>
-        <li><a href="#about">About</a></li>
-        <li><a href="#projects">Projects</a></li>
-        <li><a href="#skills">Skills</a></li>
-        <li><a href="#leadership">Leadership</a></li>
-        <li><a href="#contact">Contact</a></li>
-    </ul>
-</nav>
 
 <header class="hero" id="home">
 
+    <div class="hero-copy">
     <span class="eyebrow">
         ENGINEERING PORTFOLIO
     </span>
@@ -331,13 +313,11 @@ footer {
             Explore My Projects
         </a>
 
-        <a class="btn btn-outline"
-           href="https://github.com/Kjsocoplopez1"
-           target="_blank" rel="noopener">
-            View GitHub
-        </a>
+        
     </div>
 
+</div>
+    <div class="portrait"><span aria-hidden="true">KL</span><img src="profile.jpg" alt="Kevin Socop-Lopez" onerror="this.hidden=true"></div>
 </header>
 
 <section id="about">
@@ -355,6 +335,8 @@ footer {
         My projects allow me to apply engineering
         principles to real-world challenges while
         continuously expanding my technical skills.
+        <br><br>
+        Outside of engineering, I enjoy working on cars, including automotive repairs and modifications. I also have hands-on experience in construction, which has strengthened my mechanical skills, problem-solving abilities, and attention to detail.
     </p>
 
 </section>
@@ -365,30 +347,11 @@ footer {
 
     <div class="projects">
 
-        <article class="card">
-            <span class="project-number">
-                01 / SENIOR CAPSTONE
-            </span>
-
-            <h3>Industrial Bearing Monitoring</h3>
-
-            <p>
-                Research and preliminary development
-                of an industrial condition monitoring
-                system focused on early bearing
-                failure detection.
-            </p>
-
-            <div class="tags">
-                <span class="tag">Automation</span>
-                <span class="tag">Signal Processing</span>
-                <span class="tag">Embedded Systems</span>
-            </div>
-        </article>
+        
 
         <article class="card">
             <span class="project-number">
-                02 / EMBEDDED SYSTEMS
+                01 / EMBEDDED SYSTEMS
             </span>
 
             <h3>Wearable Motion Tracker</h3>
@@ -408,30 +371,11 @@ footer {
             </div>
         </article>
 
-        <article class="card">
-            <span class="project-number">
-                03 / SCHOOL PROJECT
-            </span>
-
-            <h3>Smart Security System</h3>
-
-            <p>
-                A microcontroller-based security project
-                combining sensor inputs, hardware outputs,
-                and an interactive wireless web interface.
-            </p>
-
-            <div class="tags">
-                <span class="tag">STM32</span>
-                <span class="tag">ESP32</span>
-                <span class="tag">UART</span>
-                <span class="tag">Sensors</span>
-            </div>
-        </article>
+        
 
         <article class="card">
             <span class="project-number">
-                04 / HACKATHON
+                02 / HACKATHON
             </span>
 
             <h3>SolHacks 2026</h3>
@@ -453,7 +397,7 @@ footer {
 
         <article class="card">
             <span class="project-number">
-                05 / CONTROL SYSTEMS
+                03 / CONTROL SYSTEMS
             </span>
 
             <h3>Control System Modeling</h3>
@@ -474,7 +418,7 @@ footer {
 
         <article class="card">
             <span class="project-number">
-                06 / SIGNAL PROCESSING
+                04 / SIGNAL PROCESSING
             </span>
 
             <h3>Digital Signal Analysis</h3>
@@ -538,33 +482,13 @@ footer {
             Society of Hispanic Professional Engineers
         </p>
 
-        <p>
-            Leading student engagement, professional
-            development, fundraising, corporate outreach,
-            community involvement, and opportunities
-            for aspiring engineering professionals.
-        </p>
+        <p class="years">2024 – 2026</p>
 
     </div>
 
 </section>
 
-<section id="contact" class="contact">
 
-    <h2>Let's Connect</h2>
-
-    <p>
-        Interested in engineering opportunities,
-        collaboration, or learning more about my projects?
-    </p>
-
-    <a class="btn"
-       href="https://github.com/Kjsocoplopez1"
-       target="_blank" rel="noopener">
-        GitHub Profile
-    </a>
-
-</section>
 
 <footer>
 
